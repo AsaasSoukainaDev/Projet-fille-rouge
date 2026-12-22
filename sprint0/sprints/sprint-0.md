@@ -1,61 +1,87 @@
-# Sprint 0 — Cadrage, conception et préparation technique
+# Sprint 0 — Cadrage et Conception de la Plateforme de Gestion de Webinaires
 
 ## 1. Informations générales
 
 - **Projet :** Plateforme de gestion de webinaires
-- **Product Owner :** le formateur
-- **Équipe :** l'apprenant
-- **Dates et durée :** à définir avec le Product Owner
-- **Statut :** proposition à planifier et valider
-- **Branche :** `sprint0`
+- **Sprint :** S0
+- **Titre :** Cadrage et Conception de la Plateforme
+- **Durée prévue :** 10 jours ouvrés
+- **Date de début :**
+- **Date de fin :**
 
-## 2. Objectif du Sprint
+## 2. Objectif
 
-Valider le périmètre initial des quatre rôles, préciser les règles d'inscription et d'autorisation, préparer les parcours et le modèle de données, puis confirmer l'environnement Laravel/MySQL avant de commencer les fonctionnalités.
+Préparer le projet avant le développement des fonctionnalités principales de la plateforme.
 
-## 3. Travaux proposés
+Le travail consiste à :
 
-### Cadrage et analyse
+- Comprendre les besoins des différents utilisateurs.
+- Définir les fonctionnalités principales de la plateforme.
+- Identifier les rôles et les responsabilités des utilisateurs.
+- Concevoir les premières interfaces de l'application.
+- Préparer l'environnement technique et la structure du projet.
 
-- Confirmer les responsabilités de l'administrateur, de l'intervenant, du participant et du visiteur.
-- Valider la création de compte, l'authentification et le rôle attribué à chaque nouvel utilisateur.
-- Décider des états d'une session, de la publication, de l'accès au lien et de l'annulation d'inscription.
-- Confirmer les données de profils et les statistiques réellement nécessaires.
+## 3. Travail à réaliser
 
-### Produit et conception
+### 3.1. Préparation du projet
 
-- Ordonner le backlog selon la valeur et les dépendances.
-- Définir le modèle conceptuel User, Theme, Session, Inscription et profils.
-- Produire les parcours et wireframes du catalogue public et des quatre espaces.
-- Faire relire les règles et maquettes par le Product Owner.
+- Créer le dépôt Git et organiser les dossiers du projet.
+- Présenter le contexte, les objectifs et la vision du produit.
+- Identifier les outils et les technologies de la stack technique.
+- Organiser le travail avec la méthode Scrum.
 
-### Préparation technique
+### 3.2. Étude des utilisateurs et des fonctionnalités
 
-- Vérifier la compatibilité effective de PHP 8.5, Laravel 13, Composer et MySQL 8.0 dans l'environnement.
-- Définir les routes Web/API, l'authentification Sanctum et les Policies par rôle.
-- Créer le squelette Laravel, les configurations d'environnement et migrations initiales dans une tâche de développement dédiée après validation.
-- Préparer les conventions PHPUnit et les scénarios de tests critiques : permissions, doublons et capacité concurrente.
+- Identifier les quatre profils : visiteur, participant, intervenant et administrateur.
+- Réaliser la carte d'empathie pour comprendre leurs besoins et leurs difficultés.
+- Élaborer les fiches Personas.
+- Identifier les fonctionnalités principales.
+- Créer et organiser le Product Backlog avec des User Stories et des priorités.
 
-## 4. Livrables attendus
+### 3.3. Conception de l'interface
 
-- Cadrage et vision relus par le Product Owner.
-- Personas et besoins confirmés.
-- Backlog priorisé et premières stories affinées.
-- Parcours et wireframes des principaux écrans.
-- Modèle de données et matrice des permissions validés.
-- Environnement de développement Laravel/MySQL vérifié, si les prérequis sont disponibles.
+- Définir l'architecture générale et les parcours utilisateurs.
+- Concevoir les interfaces adaptées aux différents rôles.
+- Créer une maquette de la page d'accueil.
+- Prévoir une interface responsive adaptée aux ordinateurs et aux smartphones.
 
-## 5. Definition of Done proposée
+### 3.4. Préparation technique
 
-- Les quatre rôles et leurs permissions sont documentés et revus.
-- Les règles d'inscription, d'annulation, de capacité et de statut ne comportent plus d'ambiguïtés bloquantes.
-- Le backlog du premier incrément est ordonné et comporte des critères d'acceptation vérifiables.
-- Le schéma initial et les parcours principaux sont examinés avec le Product Owner.
-- Les versions et commandes réellement utilisées sont consignées; aucun secret n'est ajouté au dépôt.
-- Les décisions, retours et travaux reportés sont notés après la revue.
+- Installer et configurer Laravel et PHP.
+- Configurer la base de données MySQL.
+- Préparer la structure initiale de l'application.
+- Configurer les outils de développement et Git.
+- Créer une première page de test et vérifier son fonctionnement.
 
-## 6. Revue du Sprint
+## 4. Productions attendues
 
-- **Décision du Product Owner :** à compléter après la revue.
-- **Retours :** à compléter.
-- **Actions restantes :** à compléter.
+### Documentation
+
+- Fiche du Sprint 0 (`sprints/sprint-0.md`).
+- Note de cadrage et vision du produit.
+- Documentation de la stack technique.
+- Carte d'empathie (`docs/analyse/empathie.md`).
+- Fiches Personas (`docs/analyse/personas.md`).
+- Product Backlog et User Stories.
+- Documentation de conception et maquettes.
+
+### Application
+
+- Dépôt Git créé et organisé.
+- Environnement Laravel configuré.
+- Base de données MySQL configurée.
+- Première page de test fonctionnelle.
+
+## 5. Vérification du travail
+
+À la fin de ce sprint, vérifier que :
+
+- Le dépôt Git et la structure du projet sont prêts.
+- La documentation de cadrage est disponible.
+- Les besoins des quatre profils utilisateurs sont identifiés.
+- Les Personas et les User Stories sont définis.
+- Le Product Backlog est organisé et priorisé.
+- La maquette de la page d'accueil est réalisée.
+- Laravel fonctionne et la connexion à MySQL est configurée.
+- La première page de test fonctionne correctement.
+
