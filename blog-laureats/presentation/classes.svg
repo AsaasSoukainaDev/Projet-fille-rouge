@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="title description">
+  <title id="title">Diagramme de classes de la plateforme de webinaires</title>
+  <desc id="description">Cinq classes Theme, Intervenant, Participant, Session et Inscription, reliées par leurs associations et cardinalités.</desc>
+  <style>
+    text { font-family: Arial, sans-serif; fill: #263445; }
+    .title { font-size: 28px; font-weight: 700; }
+    .class-name { font-size: 20px; font-weight: 700; }
+    .field { font-size: 16px; }
+    .relation { fill: none; stroke: #425466; stroke-width: 2; }
+    .multiplicity { font-size: 15px; font-weight: 600; }
+    .box { fill: #fff; stroke: #245b78; stroke-width: 2; }
+    .header { fill: #eaf1f5; }
+    .divider { stroke: #245b78; stroke-width: 1.5; }
+  </style>
+  <text class="title" x="600" y="42" text-anchor="middle">Diagramme de classes - plateforme de webinaires</text>
+  <g>
+    <rect class="box" x="45" y="78" width="260" height="190"/>
+    <path class="header" d="M45 78h260v42H45z"/>
+    <text class="class-name" x="175" y="106" text-anchor="middle">Theme</text>
+    <path class="divider" d="M45 120h260"/>
+    <text class="field" x="60" y="148">idTheme : int</text>
+    <text class="field" x="60" y="178">libelle : string</text>
+    <text class="field" x="60" y="208">description : string</text>
+  </g>
+  <g>
+    <rect class="box" x="45" y="390" width="260" height="220"/>
+    <path class="header" d="M45 390h260v42H45z"/>
+    <text class="class-name" x="175" y="418" text-anchor="middle">Intervenant</text>
+    <path class="divider" d="M45 432h260"/>
+    <text class="field" x="60" y="460">idIntervenant : int</text>
+    <text class="field" x="60" y="490">nom : string</text>
+    <text class="field" x="60" y="520">prenom : string</text>
+    <text class="field" x="60" y="550">bio : string</text>
+    <text class="field" x="60" y="580">photo : string</text>
+  </g>
+  <g>
+    <rect class="box" x="440" y="78" width="320" height="220"/>
+    <path class="header" d="M440 78h320v42H440z"/>
+    <text class="class-name" x="600" y="106" text-anchor="middle">Participant</text>
+    <path class="divider" d="M440 120h320"/>
+    <text class="field" x="455" y="148">idParticipant : int</text>
+    <text class="field" x="455" y="178">nom : string</text>
+    <text class="field" x="455" y="208">prenom : string</text>
+    <text class="field" x="455" y="238">email : string</text>
+    <text class="field" x="455" y="268">motDePasseHash : string</text>
+  </g>
+  <g>
+    <rect class="box" x="440" y="370" width="320" height="270"/>
+    <path class="header" d="M440 370h320v42H440z"/>
+    <text class="class-name" x="600" y="398" text-anchor="middle">Session</text>
+    <path class="divider" d="M440 412h320"/>
+    <text class="field" x="455" y="440">idSession : int</text>
+    <text class="field" x="455" y="470">titre : string</text>
+    <text class="field" x="455" y="500">description : string</text>
+    <text class="field" x="455" y="530">dateSession : datetime</text>
+    <text class="field" x="455" y="560">dureeMinutes : int</text>
+    <text class="field" x="455" y="590">lienConnexion : string</text>
+    <text class="field" x="455" y="620">placesMax : int, statut : string</text>
+  </g>
+  <g>
+    <rect class="box" x="880" y="250" width="275" height="210"/>
+    <path class="header" d="M880 250h275v42H880z"/>
+    <text class="class-name" x="1017" y="278" text-anchor="middle">Inscription</text>
+    <path class="divider" d="M880 292h275"/>
+    <text class="field" x="895" y="322">idInscription : int</text>
+    <text class="field" x="895" y="352">dateInscription : datetime</text>
+    <text class="field" x="895" y="382">presence : boolean</text>
+    <text class="field" x="895" y="412">statut : string</text>
+  </g>
+  <path class="relation" d="M305 170h55v250h80"/>
+  <text class="multiplicity" x="312" y="160">1</text><text class="multiplicity" x="418" y="412">0..*</text>
+  <text class="field" x="323" y="300">classe</text>
+  <path class="relation" d="M305 500h55v70h80"/>
+  <text class="multiplicity" x="312" y="490">1</text><text class="multiplicity" x="418" y="562">0..*</text>
+  <text class="field" x="323" y="548">anime</text>
+  <path class="relation" d="M760 180h55v105h65"/>
+  <text class="multiplicity" x="766" y="170">1</text><text class="multiplicity" x="858" y="278">0..*</text>
+  <text class="field" x="778" y="240">effectue</text>
+  <path class="relation" d="M760 520h55v-125h65"/>
+  <text class="multiplicity" x="766" y="510">1</text><text class="multiplicity" x="858" y="388">0..*</text>
+  <text class="field" x="778" y="460">recoit</text>
+</svg>
