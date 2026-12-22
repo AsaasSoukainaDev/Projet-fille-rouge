@@ -48,7 +48,7 @@ style: |
 
 <div class="identity">
   <p><strong>Réalisé par :</strong>Asaas Soukayna</p>
-  <p><strong>Encadré par :</strong> M. ESSARRAJ Fouad</p>
+  <p><strong>Encadré par :</strong> M. ES-SARRAJ Fouad</p>
   <p><strong>Filière :</strong> Développement Mobile</p>
   <p><strong>Établissement :</strong> SoliCode · OFPPT</p>
   <p> 2026–2027</p>
