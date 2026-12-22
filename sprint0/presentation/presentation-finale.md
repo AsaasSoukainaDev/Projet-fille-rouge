@@ -42,7 +42,7 @@ style: |
 </div>
 
 # PLATEFORME DE WEBINAIRES
-## Gestion de webinaires multi-utilisateurs
+## Gestion de webinaires 
 
 **Découvrir · S’inscrire · Participer**
 
