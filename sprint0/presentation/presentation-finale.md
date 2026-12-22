@@ -5,7 +5,7 @@ size: 16:9
 paginate: true
 style: |
   :root { --text: #263445; --blue: #245b78; --light: #f3f6f8; --muted: #66717c; }
-  section { font-family: Arial, sans-serif; color: var(--text); background: white; padding: 48px 64px; font-size: 24px; line-height: 1.4; }
+  section { font-family: Arialh, sans-serif; color: var(--text); background: white; padding: 48px 64px; font-size: 24px; line-height: 1.4; }
   h1, h2, h3 { color: var(--text); }
   h1 { font-size: 48px; margin: 0 0 14px; }
   h2 { font-size: 34px; margin: 0 0 22px; padding-bottom: 10px; border-bottom: 2px solid var(--blue); }
@@ -42,7 +42,7 @@ style: |
 </div>
 
 # PLATEFORME DE WEBINAIRES
-## Gestion de webinaires 
+## Plateforme de gestion de webinaires 
 
 **Découvrir · S’inscrire · Participer**
 
@@ -51,7 +51,7 @@ style: |
   <p><strong>Encadré par :</strong> M. ESSARRAJ Fouad</p>
   <p><strong>Filière :</strong> Développement Mobile</p>
   <p><strong>Établissement :</strong> SoliCode · OFPPT</p>
-  <p><strong>Année universitaire :</strong> 2026–2027</p>
+  <p> 2026–2027</p>
 </div>
 
 ---
