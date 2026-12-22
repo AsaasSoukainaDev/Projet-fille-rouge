@@ -1,0 +1,22 @@
+# Table des matières
+
+<!-- SOMMAIRE -->
+
+1. [Remerciements](#remerciements)
+2. [Introduction](#chapitre-1--introduction)
+3. [Contexte du projet](#contexte-du-projet)
+4. [Cahier des charges](#cahier-des-charges)
+5. [Méthodologie de travail](#méthodologie-de-travail)
+6. [Méthode Scrum](#méthode-scrum)
+7. [Design Thinking](#design-thinking)
+8. [Planification](#planification)
+9. [Empathie](#empathie)
+10. [Définition du problème](#définition-du-problème)
+11. [Idéation](#idéation)
+12. [Diagramme de cas d'utilisation](#diagramme-de-cas-dutilisation)
+13. [Conception](#conception)
+14. [Diagramme de classes](#diagramme-de-classes)
+15. [Maquettes](#maquettes)
+16. [Réalisation](#réalisation)
+17. [Interfaces](#interfaces)
+18. [Conclusion](#chapitre-2--conclusion)

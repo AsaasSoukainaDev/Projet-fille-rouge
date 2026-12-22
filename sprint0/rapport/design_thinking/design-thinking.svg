@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 665" role="img" aria-labelledby="title description">
+  <title id="title">Les cinq étapes du Design Thinking</title>
+  <desc id="description">Empathise, Define, Ideate, Prototype et Test, représentées par cinq cercles colorés reliés dans un cycle.</desc>
+  <rect width="1440" height="665" fill="#f7f9fa"/>
+  <path d="M0 0H1440V302H0Z" fill="#e9f4f8"/>
+  <path d="M44 44H1380V620H44Z" fill="none" stroke="#5aa9c3" stroke-width="12"/>
+  <path d="M44 302H44V620H1380V302" fill="none" stroke="#b6a4d7" stroke-width="12"/>
+  <text x="712" y="164" text-anchor="middle" fill="#1d2b43" font-family="Arial, sans-serif" font-size="52" font-weight="600">Design Thinking</text>
+  <path d="M332 148H496M928 148H1092" stroke="#1d2b43" stroke-width="2"/>
+  <g fill="none" stroke="#1d2b43" stroke-width="2" stroke-dasharray="2 7">
+    <circle cx="168" cy="332" r="100"/><circle cx="440" cy="332" r="100"/><circle cx="712" cy="332" r="100"/><circle cx="984" cy="332" r="100"/><circle cx="1256" cy="332" r="100"/>
+  </g>
+  <g fill="#1d2b43">
+    <path d="M164 220l20 12-20 12z"/><path d="M428 432l20 12-20 12z" transform="rotate(180 438 444)"/>
+    <path d="M708 220l20 12-20 12z"/><path d="M972 432l20 12-20 12z" transform="rotate(180 982 444)"/>
+    <path d="M1252 220l20 12-20 12z"/>
+  </g>
+  <g>
+    <circle cx="168" cy="332" r="80" fill="#f16d6c"/>
+    <circle cx="440" cy="332" r="80" fill="#f8ca3f"/>
+    <circle cx="712" cy="332" r="80" fill="#2db5a5"/>
+    <circle cx="984" cy="332" r="80" fill="#31599c"/>
+    <circle cx="1256" cy="332" r="80" fill="#c14483"/>
+  </g>
+  <g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="124" cy="324" r="12"/><circle cx="168" cy="316" r="18"/><circle cx="212" cy="324" r="12"/>
+    <path d="M136 369c0-15 14-24 32-24s32 9 32 24"/>
+    <circle cx="419" cy="343" r="23"/><path d="M437 326l30-31M454 311l24 44" stroke="#1d2b43" stroke-width="5"/>
+    <circle cx="418" cy="347" r="10" stroke="#1d2b43" stroke-width="5"/><path d="M418 328v-8m0 54v-8m-19-19h-8m54 0h-8m-32-14-6-6m38 38-6-6m0-26 6-6m-38 38 6-6" stroke="#1d2b43" stroke-width="5"/>
+    <path d="M688 374v-29c0-21 14-37 34-37s34 16 34 37v28h-9v17h-50v-16z"/>
+    <circle cx="712" cy="341" r="11"/><path d="M712 324v-6m0 46v-6m-17-17h-6m46 0h-6m-29-12-5-5m33 33-5-5m0-23 5-5m-33 33 5-5" stroke-width="3"/>
+    <path d="M941 296v58l12 20 12-20v-58zM941 347h24M970 302h52a5 5 0 0 1 5 5v51h-57zM978 311h37v40h-37z"/>
+    <circle cx="986" cy="330" r="15"/><path d="M1001 345l15 15M1008 345h15v15h-15z"/>
+    <rect x="1212" y="305" width="33" height="51" rx="4"/><path d="m1219 320 5 5 9-11m-14 25 5 5 9-11"/>
+    <rect x="1242" y="301" width="48" height="34" rx="3"/><path d="M1266 335v14m-13 0h26M1250 309h32M1250 316h22"/>
+  </g>
+  <g fill="#1d2b43" font-family="Arial, sans-serif" font-size="29" font-weight="500" text-anchor="middle">
+    <text x="168" y="514">EMPATHISE</text><text x="440" y="514">DEFINE</text><text x="712" y="514">IDEATE</text><text x="984" y="514">PROTOTYPE</text><text x="1256" y="514">TEST</text>
+  </g>
+</svg>

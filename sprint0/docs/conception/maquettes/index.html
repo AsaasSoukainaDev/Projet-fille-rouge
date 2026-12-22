@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WebinarHub — Apprenez, échangez et évoluez</title>
+<meta name="description" content="Maquette interactive WebinarHub : données de démonstration, aucun backend.">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.11"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<style type="text/tailwindcss">
+  @theme {
+    --color-paper:#FBF9F6; --color-primary:#0F4C5C; --color-terra:#B84A27; --color-sand:#E8DFD1; --color-sandl:#F5F0E8;
+    --color-ink:#1B1C1A; --color-muted:#40484B; --color-line:#C0C8CB;
+    --font-head:"Libre Bodoni",serif; --font-sans:"Poppins",system-ui,sans-serif;
+  }
+  @utility wrap { @apply mx-auto w-full max-w-7xl px-6 md:px-8; }
+  @utility btn { @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition; }
+  @utility btns { @apply inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition; }
+  @utility pri { @apply bg-primary text-white hover:opacity-90; }
+  @utility ter { @apply bg-terra text-white hover:opacity-90; }
+  @utility out { @apply border border-line bg-white text-primary hover:border-primary; }
+  @utility card { @apply rounded-2xl border border-line/60 bg-white shadow-[0_8px_24px_-4px_rgba(15,76,92,.08)]; }
+  @utility field { @apply w-full rounded-xl border border-line bg-paper px-3.5 py-2.5 text-sm focus-visible:outline-2 focus-visible:outline-primary aria-invalid:border-[#BA1A1A]; }
+</style>
+</head>
+<body class="bg-paper font-sans text-ink antialiased">
+
+<header class="sticky top-0 z-40 border-b border-line/60 bg-white">
+  <div class="wrap flex h-20 items-center justify-between gap-4">
+    <button data-a="sec" data-i="accueil" class="flex cursor-pointer items-center gap-2.5">
+      <svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16" fill="#0F4C5C"/><path d="M14 11.5v13l11-6.5z" fill="#FBF9F6"/><circle cx="27.5" cy="9" r="3.5" fill="#B84A27"/></svg>
+      <span class="font-head text-xl font-bold text-primary">WebinarHub</span>
+    </button>
+    <nav id="nav" class="hidden items-center gap-7 lg:flex" aria-label="Navigation principale"></nav>
+    <div id="auth" class="hidden items-center gap-2 sm:flex"></div>
+    <button data-a="mm" class="btn out lg:hidden" aria-label="Ouvrir ou fermer le menu" aria-expanded="false"><i data-lucide="menu" class="size-5"></i></button>
+  </div>
+  <div id="mm" class="hidden border-t border-line/60 px-6 py-4 lg:hidden">
+    <nav id="nav-m" class="flex flex-col gap-3" aria-label="Navigation mobile"></nav>
+    <div id="auth-m" class="mt-4 flex flex-wrap gap-2 sm:hidden"></div>
+  </div>
+</header>
+
+<div id="pub">
+  <main id="accueil">
+    <section class="relative overflow-hidden bg-primary bg-[radial-gradient(circle_at_85%_15%,#1d6d80,transparent_45%)] py-16 text-white md:py-24">
+      <svg class="absolute -bottom-24 -left-24 size-96 opacity-10" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2"><circle cx="100" cy="100" r="95"/><circle cx="100" cy="100" r="70"/><circle cx="100" cy="100" r="45"/><circle cx="100" cy="100" r="20"/></g></svg>
+      <div class="wrap relative flex flex-col gap-8">
+        <div class="max-w-2xl">
+          <p class="mb-3 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-sm"><i data-lucide="radio" class="size-4"></i>Plateforme de webinaires au Maroc</p>
+          <h1 class="font-head text-4xl font-bold text-balance md:text-6xl">Apprenez, échangez et évoluez grâce aux webinaires.</h1>
+          <p class="mt-4 text-lg text-white/90">Découvrez des conférences en ligne, participez à des formations et échangez avec des experts dans différents domaines.</p>
+        </div>
+        <form id="sf" class="grid max-w-5xl gap-4 rounded-2xl bg-white p-5 text-ink shadow-[0_16px_40px_-8px_rgba(0,31,40,.35)] md:grid-cols-[2fr_1.4fr_1.2fr_auto] md:items-end">
+          <label class="block text-xs font-medium text-muted">Mot-clé<input id="q" type="search" placeholder="Rechercher un webinaire, un expert…" class="field mt-1.5"></label>
+          <label class="block text-xs font-medium text-muted">Catégorie<select id="fc" class="field mt-1.5"></select></label>
+          <label class="block text-xs font-medium text-muted">À partir du<input id="fd" type="date" class="field mt-1.5"></label>
+          <button data-a="search" type="button" class="btn ter py-3"><i data-lucide="search" class="size-4"></i>Rechercher</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="wrap py-12">
+      <h2 class="font-head text-2xl font-semibold md:text-3xl">Catégories populaires</h2>
+      <div id="chips" class="mt-5 flex flex-wrap gap-3"></div>
+    </section>
+
+    <section id="webinaires" class="scroll-mt-20 bg-sandl/60 py-16">
+      <div class="wrap">
+        <h2 class="font-head text-3xl font-semibold">Webinaires à découvrir</h2>
+        <p class="mt-1 text-muted">Des sessions animées par des experts, du débutant au confirmé.</p>
+        <div id="cards" class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3"></div>
+      </div>
+    </section>
+
+    <section class="wrap py-16">
+      <h2 class="font-head text-3xl font-semibold">Ne manquez pas les prochaines sessions</h2>
+      <div id="next" class="mt-8 grid gap-4 md:grid-cols-2"></div>
+    </section>
+
+    <section id="intervenants" class="scroll-mt-20 bg-sandl py-16">
+      <div class="wrap">
+        <h2 class="font-head text-3xl font-semibold">Intervenants à découvrir</h2>
+        <div id="spk" class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
+      </div>
+    </section>
+
+    <section id="apropos" class="wrap scroll-mt-20 py-16">
+      <div class="max-w-2xl">
+        <h2 class="font-head text-3xl font-semibold">Comment ça marche ?</h2>
+        <p class="mt-2 text-muted">WebinarHub rapproche les experts marocains et celles et ceux qui veulent apprendre, sans frais ni déplacement.</p>
+      </div>
+      <ol class="mt-8 grid gap-6 md:grid-cols-3">
+        <li class="card p-6"><div class="flex items-center justify-between"><span class="grid size-10 place-items-center rounded-full bg-[#DCF5FF] text-primary"><i data-lucide="compass" class="size-5"></i></span><span class="font-mono text-sm text-terra">01</span></div><h3 class="mt-3 font-semibold">Découvrir</h3><p class="mt-1 text-sm text-muted">Explorez les webinaires disponibles par thème ou par date.</p></li>
+        <li class="card p-6"><div class="flex items-center justify-between"><span class="grid size-10 place-items-center rounded-full bg-[#FFEDE8] text-terra"><i data-lucide="ticket" class="size-5"></i></span><span class="font-mono text-sm text-terra">02</span></div><h3 class="mt-3 font-semibold">S’inscrire</h3><p class="mt-1 text-sm text-muted">Réservez votre place en quelques clics.</p></li>
+        <li class="card p-6"><div class="flex items-center justify-between"><span class="grid size-10 place-items-center rounded-full bg-sand text-primary"><i data-lucide="messages-square" class="size-5"></i></span><span class="font-mono text-sm text-terra">03</span></div><h3 class="mt-3 font-semibold">Participer</h3><p class="mt-1 text-sm text-muted">Rejoignez la session et échangez avec les intervenants.</p></li>
+      </ol>
+    </section>
+
+    <section class="bg-sandl py-16">
+      <div class="wrap">
+        <h2 class="font-head text-3xl font-semibold">Avis des participants</h2>
+        <p class="mt-1 text-muted">Avis de démonstration, rédigés pour la maquette.</p>
+        <div class="mt-8 grid gap-6 md:grid-cols-3" id="rev"></div>
+      </div>
+    </section>
+
+    <section class="bg-primary py-14 text-white">
+      <div class="wrap flex flex-col items-center justify-between gap-6 text-center md:flex-row md:text-left">
+        <div class="max-w-xl"><h2 class="font-head text-3xl font-semibold">Prêt à développer vos compétences ?</h2><p class="mt-2 text-white/90">Rejoignez notre communauté et participez à des webinaires enrichissants.</p></div>
+        <button data-a="signup" class="btn ter px-8 py-3.5">Créer un compte gratuitement</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-line/60 bg-white py-12">
+    <div class="wrap grid gap-8 md:grid-cols-4">
+      <div class="md:col-span-1"><p class="font-head text-xl font-bold text-primary">WebinarHub</p><p class="mt-2 text-sm text-muted">La plateforme marocaine de webinaires pour apprendre, partager et évoluer.</p></div>
+      <div class="flex flex-col items-start gap-2 text-sm"><p class="font-semibold">Navigation</p><button data-a="sec" data-i="webinaires" class="cursor-pointer text-muted hover:text-primary">Webinaires</button><button data-a="sec" data-i="intervenants" class="cursor-pointer text-muted hover:text-primary">Intervenants</button><button data-a="sec" data-i="apropos" class="cursor-pointer text-muted hover:text-primary">À propos</button></div>
+      <div class="flex flex-col items-start gap-2 text-sm"><p class="font-semibold">Aide et légal</p><button data-a="demo" class="cursor-pointer text-muted hover:text-primary">Centre d’aide</button><button data-a="demo" class="cursor-pointer text-muted hover:text-primary">Mentions légales</button><button data-a="demo" class="cursor-pointer text-muted hover:text-primary">Confidentialité</button></div>
+      <div class="text-sm"><p class="font-semibold">Réseaux sociaux</p><div class="mt-2 flex gap-2"><button data-a="demo" class="btn out" aria-label="LinkedIn"><i data-lucide="linkedin" class="size-4"></i></button><button data-a="demo" class="btn out" aria-label="Facebook"><i data-lucide="facebook" class="size-4"></i></button><button data-a="demo" class="btn out" aria-label="YouTube"><i data-lucide="youtube" class="size-4"></i></button></div></div>
+    </div>
+    <div class="wrap mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-line/60 pt-6 text-sm text-muted"><p>© 2026 WebinarHub. Maquette : données de démonstration.</p><button data-a="resetdb" class="btns out">Réinitialiser la démo</button></div>
+  </footer>
+</div>
+
+<div id="space" class="wrap py-8" hidden>
+  <div class="grid gap-6 lg:grid-cols-[250px_minmax(0,1fr)]">
+    <aside id="side" class="card flex gap-2 overflow-x-auto p-3 lg:sticky lg:top-24 lg:flex-col lg:self-start" aria-label="Navigation de l’espace"></aside>
+    <section class="min-w-0 space-y-4">
+      <h1 id="stitle" class="font-head text-3xl font-semibold"></h1>
+      <div id="panel" class="space-y-4"></div>
+    </section>
+  </div>
+</div>
+
+<dialog id="dlg" class="m-auto max-h-[92dvh] w-[calc(100%-1.5rem)] max-w-3xl overflow-y-auto overscroll-contain rounded-3xl bg-white p-0 text-ink backdrop:bg-black/60"></dialog>
+<p id="toast" popover="manual" role="status" class="inset-auto right-4 bottom-4 m-0 max-w-[calc(100%-2rem)] rounded-xl p-4 text-sm font-semibold text-white shadow-lg"></p>
+
+<script>
+/* ===== Utilitaires ===== */
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const norm = v => String(v).normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().trim();
+const KEY = 'webinarhub-v1';
+const dlg = $('#dlg');
+const icons = () => window.lucide?.createIcons();
+
+/* ===== Données de démonstration (fictives) ===== */
+const seed = () => ({
+  cats: [['ia', 'Intelligence artificielle', 'sparkles'], ['dev', 'Développement informatique', 'code'], ['ent', 'Entrepreneuriat', 'rocket'], ['mkt', 'Marketing digital', 'megaphone'], ['sec', 'Cybersécurité', 'shield'], ['des', 'Design', 'pen-tool'], ['data', 'Data Science', 'database']].map(([id, name, icon]) => ({ id, name, icon })),
+  spk: [['s1', 'Salma Bennani', 'Intelligence artificielle', 'Ingénieure en apprentissage automatique, elle vulgarise l’IA auprès des étudiants et des entreprises.'],
+    ['s2', 'Karim Idrissi', 'Développement web', 'Développeur Laravel depuis dix ans, formateur et contributeur open source.'],
+    ['s3', 'Yassine El Fassi', 'Entrepreneuriat et marketing', 'Fondateur de deux startups à Casablanca, il accompagne de jeunes porteurs de projets.'],
+    ['s4', 'Imane Tazi', 'Design produit', 'Designer UX à Rabat, spécialiste des tests utilisateurs et de l’accessibilité.'],
+    ['s5', 'Omar Lahlou', 'Cybersécurité et données', 'Consultant en sécurité, il anime des ateliers de sensibilisation et d’analyse de données.']]
+    .map(([id, name, field, bio]) => ({ id, name, field, bio, email: id + '@webinarhub.example' })),
+  parts: [['p1', 'Nadia Chraibi'], ['p2', 'Anas Lahlou'], ['p3', 'Sara Kettani'], ['p4', 'Mehdi Alaoui'], ['p5', 'Zineb Amrani']].map(([id, name]) => ({ id, name, email: id + '@exemple.ma' })),
+  webs: [
+    ['w1', 'Introduction à l’IA générative', 'ia', 's1', '2027-01-14T18:00', 90, 120, 74, 'À venir', 'Comprendre ce que savent faire les modèles génératifs et les utiliser sans se tromper.', 'Comprendre le fonctionnement des modèles|Rédiger des consignes efficaces|Connaître les limites et les risques', 'Principes et vocabulaire|Démonstrations en direct|Questions-réponses'],
+    ['w2', 'Construire une API REST avec Laravel', 'dev', 's2', '2026-12-22T17:00', 75, 80, 61, 'En direct', 'Routes, validation et authentification : une API complète construite pas à pas.', 'Structurer une API REST|Valider les données reçues|Protéger les routes', 'Mise en place du projet|Contrôleurs et ressources|Authentification'],
+    ['w3', 'Lancer sa startup au Maroc', 'ent', 's3', '2027-01-21T19:00', 60, 100, 38, 'À venir', 'Du premier concept à la création de la structure : les étapes et les pièges à éviter.', 'Valider une idée|Choisir un statut juridique|Trouver ses premiers clients', 'Valider son idée|Démarches de création|Premiers clients'],
+    ['w4', 'SEO et contenu : être visible en ligne', 'mkt', 's3', '2027-02-04T18:30', 60, 70, 20, 'À venir', 'Mots-clés, contenus et liens : une méthode simple pour être trouvé sur Internet.', 'Choisir ses mots-clés|Écrire pour le web|Mesurer ses résultats', 'Recherche de mots-clés|Rédaction|Suivi des performances'],
+    ['w5', 'Se protéger contre l’hameçonnage', 'sec', 's5', '2027-01-28T17:30', 60, 90, 90, 'À venir', 'Reconnaître un message frauduleux et adopter les bons réflexes au quotidien.', 'Repérer les signaux d’alerte|Sécuriser ses comptes|Réagir après une erreur', 'Exemples réels|Double authentification|Que faire en cas de piège'],
+    ['w6', 'Prototyper une application avec Figma', 'des', 's4', '2026-12-09T16:00', 80, 50, 33, 'Terminé', 'Transformer une idée en maquette cliquable et la tester auprès d’utilisateurs.', 'Construire des écrans|Relier un parcours|Recueillir des retours', 'Prise en main|Prototype interactif|Test utilisateur'],
+    ['w7', 'Premiers pas en Data Science avec Python', 'data', 's5', '2027-02-11T18:00', 90, 60, 24, 'À venir', 'Charger, nettoyer et visualiser des données avec Python, sans prérequis.', 'Manipuler un jeu de données|Produire un graphique|Poser une question aux données', 'Environnement de travail|Nettoyage|Visualisation'],
+    ['w8', 'Storytelling pour présenter son projet', 'ent', 's4', '2027-02-18T17:00', 45, 60, 15, 'Annulé', 'Raconter son projet de façon claire et mémorable devant un jury ou des investisseurs.', 'Structurer un récit|Captiver son public|Conclure avec impact', 'Structure du récit|Exercices|Retours'],
+    ['w9', 'Tableaux de bord avec Power BI', 'data', 's5', '2026-11-26T18:00', 75, 80, 52, 'Terminé', 'Construire un tableau de bord lisible à partir de plusieurs sources de données.', 'Importer des données|Créer des indicateurs|Partager un rapport', 'Connexion aux données|Visuels|Publication']
+  ].map(([id, title, cat, spk, date, dur, cap, taken, status, desc, goals, prog]) => ({ id, title, cat, spk, date, dur, cap, taken, status, desc, goals: goals.split('|'), prog: prog.split('|'), link: `https://meet.webinarhub.example/${id}` })),
+  regs: [['p1', 'w2'], ['p1', 'w1'], ['p1', 'w6'], ['p1', 'w9'], ['p2', 'w1'], ['p2', 'w3'], ['p3', 'w1'], ['p3', 'w7'], ['p4', 'w2'], ['p5', 'w3']].map(([p, w], i) => ({ id: 'r' + i, p, w, date: `2026-12-${String(10 + i).padStart(2, '0')}` })),
+  favs: { p1: ['w3', 'w7'] }, recent: {}, session: null
+});
+const ADMIN = { id: 'admin', name: 'Administrateur démo', email: 'admin@webinarhub.example' };
+let db = (() => { try { const d = JSON.parse(localStorage.getItem(KEY)); if (d?.webs) return d; } catch { /* données illisibles */ } return seed(); })();
+let F = { q: '', cat: '', from: '' }, S = { tab: '', wq: '' }, resetting = false, FCB, FF, OK;
+const save = () => { if (!resetting) try { localStorage.setItem(KEY, JSON.stringify(db)); } catch { /* stockage indisponible */ } };
+
+/* ===== Accès aux données ===== */
+const by = (l, id) => l.find(x => x.id === id);
+const C = id => by(db.cats, id) || { name: '—', icon: 'tag' }, SP = id => by(db.spk, id) || { name: '—', field: '', bio: '' }, P = id => by(db.parts, id) || { name: '—', email: '' }, W = id => by(db.webs, id);
+const role = () => db.session?.role;
+const me = () => { const s = db.session; return !s ? null : s.role === 'admin' ? ADMIN : s.role === 'speaker' ? by(db.spk, s.uid) : by(db.parts, s.uid); };
+if (db.session && !me()) db.session = null;
+const used = w => w.taken + db.regs.filter(r => r.w === w.id).length, left = w => w.cap - used(w);
+const myWebs = () => db.regs.filter(r => r.p === db.session.uid).map(r => W(r.w)).filter(Boolean);
+const isReg = w => role() === 'participant' && db.regs.some(r => r.p === db.session.uid && r.w === w.id);
+const live = w => ['À venir', 'En direct'].includes(w.status), byDate = (a, b) => a.date.localeCompare(b.date);
+const D = w => new Date(w.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+const T = w => new Date(w.date).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+
+/* ===== Composants ===== */
+const ST = { 'À venir': 'bg-[#DCF5FF] text-[#003542]', 'En direct': 'bg-[#FFDBCF] text-[#5C1900]', 'Terminé': 'bg-sand text-[#343026]', 'Annulé': 'bg-[#FFDAD6] text-[#8C1D18]' };
+const stat = w => `<span class="rounded-full px-3 py-1 text-xs font-semibold ${ST[w.status]}">${w.status}</span>`;
+const av = (name, cls = 'size-10') => `<span class="grid ${cls} shrink-0 place-items-center rounded-full font-semibold text-white" style="background:${['#0F4C5C', '#B84A27', '#6B5B3E', '#2F6F7E'][name.length % 4]}">${esc(name.split(' ').map(x => x[0]).slice(0, 2).join(''))}</span>`;
+const PAL = [['#0F4C5C', '#B84A27', '#E8DFD1'], ['#B84A27', '#0F4C5C', '#F5F0E8'], ['#2F6F7E', '#E8DFD1', '#B84A27'], ['#6B5B3E', '#B84A27', '#E8DFD1']];
+const cover = (w, cls) => {
+  const [a, b, c] = PAL[db.cats.findIndex(x => x.id === w.cat) % 4 || 0];
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320"><rect width="640" height="320" fill="${a}"/><circle cx="540" cy="50" r="190" fill="${b}" opacity=".55"/><circle cx="90" cy="330" r="170" fill="${c}" opacity=".35"/><rect x="190" y="70" width="260" height="160" rx="18" fill="#FBF9F6"/><circle cx="320" cy="132" r="30" fill="${a}"/><path d="M262 218q8-52 58-52t58 52z" fill="${a}"/><rect x="215" y="245" width="210" height="10" rx="5" fill="#FBF9F6" opacity=".8"/></svg>`;
+  return `<img src="data:image/svg+xml,${encodeURIComponent(svg)}" alt="" class="${cls}">`;
+};
+const meta = (i, t) => `<span class="inline-flex items-center gap-1.5"><i data-lucide="${i}" class="size-4 text-terra"></i>${t}</span>`;
+const card = w => {
+  const s = SP(w.spk), fav = (db.favs[db.session?.uid] || []).includes(w.id);
+  return `<article class="card group relative flex flex-col overflow-hidden transition hover:-translate-y-1 hover:shadow-lg">
+    <div class="relative">${cover(w, 'aspect-[2/1] w-full object-cover')}
+      <span class="absolute top-3 left-3 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-primary">${esc(C(w.cat).name)}</span>
+      <button data-a="fav" data-i="${w.id}" aria-pressed="${fav}" aria-label="Basculer ${esc(w.title)} dans les favoris" class="absolute top-3 right-3 z-10 grid size-9 cursor-pointer place-items-center rounded-full bg-white shadow"><i data-lucide="heart" class="size-5 text-terra ${fav ? 'fill-terra' : ''}"></i></button></div>
+    <div class="flex grow flex-col gap-3 p-5"><div>${stat(w)}</div>
+      <h3 class="font-head text-lg leading-snug font-semibold">${esc(w.title)}</h3>
+      <p class="flex items-center gap-2 text-sm">${av(s.name, 'size-7 text-xs')}${esc(s.name)}</p>
+      <p class="mt-auto flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted">${meta('calendar', D(w) + ', ' + T(w))}${meta('clock', w.dur + ' min')}${meta('users', left(w) > 0 ? left(w) + ' places' : 'Complet')}</p>
+      <button data-a="detail" data-i="${w.id}" class="btn out mt-1 after:absolute after:inset-0">Voir les détails</button></div></article>`;
+};
+const sc = (i, l, v, small) => `<div class="card p-5"><i data-lucide="${i}" class="size-6 text-terra"></i><p class="mt-3 ${small ? 'text-lg leading-snug' : 'text-4xl'} font-head font-semibold text-primary">${v}</p><p class="text-sm text-muted">${l}</p></div>`;
+const row = (m, s, a = '') => `<div class="card flex flex-wrap items-center justify-between gap-3 p-4"><div class="min-w-0"><p class="font-semibold">${m}</p><p class="text-sm text-muted">${s}</p></div><div class="flex flex-wrap items-center gap-2">${a}</div></div>`;
+const sb = (l, a, i = '', c = 'out') => `<button data-a="${a}" data-i="${i}" class="${/\bbtn\b/.test(c) ? 'btn' : 'btns'} ${c.replace('btn', '').trim()}">${l}</button>`;
+const none = (t, b = '') => `<div class="card p-10 text-center"><i data-lucide="inbox" class="mx-auto size-10 text-terra"></i><p class="mt-3 mb-3 text-muted">${t}</p>${b}</div>`;
+const wrow = (w, extra = '') => row(esc(w.title), `${D(w)} à ${T(w)} · ${esc(SP(w.spk).name)}`, stat(w) + sb('Détails', 'detail', w.id) + extra);
+const tbl = (head, rows, empty) => rows.length ? `<div class="card overflow-x-auto"><table class="w-full min-w-[680px] text-left text-sm"><thead class="bg-sandl text-xs tracking-wide text-muted uppercase"><tr>${head.map(h => `<th class="px-4 py-3">${h}</th>`).join('')}</tr></thead><tbody class="divide-y divide-line/60">${rows.map(r => `<tr>${r.map(c => `<td class="px-4 py-3 align-middle">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : none(empty);
+
+/* ===== Dialogues, formulaires, notifications ===== */
+function show(html) { dlg.innerHTML = html; if (!dlg.open) { dlg.showModal(); document.documentElement.style.overflow = 'hidden'; } dlg.scrollTop = 0; icons(); }
+dlg.addEventListener('close', () => { document.documentElement.style.overflow = ''; });
+function toast(msg, error) {
+  const t = $('#toast'); t.textContent = msg; t.style.background = error ? '#BA1A1A' : '#0F4C5C';
+  if (t.matches(':popover-open')) t.hidePopover();
+  t.showPopover(); clearTimeout(toast.t); toast.t = setTimeout(() => t.hidePopover(), 3200);
+}
+function openForm(title, fields, v, cb, submit = 'Enregistrer', extra = '') {
+  FCB = cb; FF = fields; v = v || {};
+  const input = f => f.t === 'textarea' ? `<textarea name="${f.n}" rows="3" class="field mt-1">${esc(v[f.n])}</textarea>`
+    : f.t === 'select' ? `<select name="${f.n}" class="field mt-1">${f.o.map(([k, l]) => `<option value="${esc(k)}" ${k == v[f.n] ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`
+    : `<input name="${f.n}" type="${f.t || 'text'}" value="${esc(v[f.n])}" class="field mt-1" ${f.min ? `min="${f.min}"` : ''}>`;
+  show(`<form data-f novalidate class="space-y-3 p-6"><h2 class="font-head text-2xl font-semibold">${title}</h2>${extra}
+    ${fields.map(f => `<label class="block text-sm font-medium">${f.l}${input(f)}</label>`).join('')}
+    <p data-err role="alert" class="min-h-5 text-sm font-semibold text-[#BA1A1A]"></p>
+    <div class="flex flex-wrap justify-end gap-2"><button type="button" data-a="close" class="btn out">Annuler</button><button class="btn pri">${submit}</button></div></form>`);
+}
+const ask = (msg, cb) => { OK = cb; show(`<div class="space-y-4 p-6"><h2 class="font-head text-2xl font-semibold">Confirmation</h2><p>${msg}</p><div class="flex justify-end gap-2"><button data-a="close" class="btn out">Annuler</button><button data-a="ok" class="btn ter">Confirmer</button></div></div>`); };
+document.addEventListener('submit', e => {
+  const f = e.target.closest('[data-f]'); if (!f) return;
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(f)), err = f.querySelector('[data-err]');
+  for (const x of FF) d[x.n] = (d[x.n] ?? '').trim();
+  const bad = FF.filter(x => !x.opt && !d[x.n]);
+  FF.forEach(x => f.elements[x.n].setAttribute('aria-invalid', bad.includes(x)));
+  const msg = bad.length ? 'Veuillez remplir : ' + bad.map(x => x.l).join(', ') + '.' : FCB(d);
+  if (msg) { err.textContent = msg; return; }
+  dlg.close(); draw();
+});
+
+/* ===== Détails d’un webinaire ===== */
+function detail(w) {
+  if (!w) return;
+  const r = role(), R = isReg(w);
+  if (r === 'participant') db.recent[db.session.uid] = [w.id, ...(db.recent[db.session.uid] || []).filter(x => x !== w.id)].slice(0, 4);
+  const act = w.status === 'Terminé' ? '<p class="font-semibold text-muted">Webinaire terminé</p>'
+    : w.status === 'Annulé' ? '<p class="font-semibold text-[#8C1D18]">Webinaire annulé</p>'
+    : !r ? '<button data-a="login" class="btn ter">Se connecter pour s’inscrire</button>'
+    : r !== 'participant' ? '<p class="text-sm text-muted">Les inscriptions sont réservées aux participants.</p>'
+    : R ? `<p class="w-full font-semibold text-primary">Vous êtes inscrit(e) à cette session.</p>${w.status === 'En direct' ? `<button data-a="join" data-i="${w.id}" class="btn ter">Rejoindre la session</button>` : ''}<button data-a="unreg" data-i="${w.id}" class="btn out">Annuler l’inscription</button>`
+    : left(w) <= 0 ? '<p class="font-semibold text-[#8C1D18]">Complet</p>'
+    : `<button data-a="reg" data-i="${w.id}" class="btn ter">S’inscrire gratuitement</button>`;
+  const link = R || r === 'speaker' || r === 'admin' ? (w.status === 'En direct' ? `<p class="text-sm">Lien de participation : <strong>${esc(w.link)}</strong></p>` : '<p class="text-sm text-muted">Le lien de participation est disponible au démarrage de la session.</p>') : '';
+  const s = SP(w.spk);
+  show(`<div class="relative">${cover(w, 'h-44 w-full object-cover sm:h-60')}<button data-a="close" class="btns out absolute top-3 right-3"><i data-lucide="x" class="size-4"></i>Fermer</button></div>
+  <div class="space-y-5 p-6 sm:p-8"><div class="flex flex-wrap items-center gap-2">${stat(w)}<span class="text-sm font-semibold text-primary">${esc(C(w.cat).name)}</span></div>
+    <h2 class="font-head text-3xl font-semibold">${esc(w.title)}</h2>
+    <button data-a="spkp" data-i="${s.id}" class="flex cursor-pointer items-center gap-3 text-left">${av(s.name)}<span><strong>${esc(s.name)}</strong><br><span class="text-sm text-muted">${esc(s.field)}</span></span></button>
+    <p class="flex flex-wrap gap-x-5 gap-y-1 text-sm">${meta('calendar', D(w))}${meta('clock', T(w) + ' · ' + w.dur + ' min')}${meta('users', left(w) > 0 ? left(w) + ' places disponibles' : 'Complet')}</p>
+    <p>${esc(w.desc)}</p>
+    <div class="grid gap-5 sm:grid-cols-2"><div><h3 class="font-semibold">Objectifs</h3><ul class="mt-2 list-disc space-y-1 pl-5 text-sm text-muted">${w.goals.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+    <div><h3 class="font-semibold">Programme</h3><ol class="mt-2 list-decimal space-y-1 pl-5 text-sm text-muted">${w.prog.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div></div>
+    ${link}<div class="flex flex-wrap items-center gap-2 border-t border-line/60 pt-4">${act}</div></div>`);
+}
+function spkProfile(id) {
+  const s = SP(id), ws = db.webs.filter(w => w.spk === id).sort(byDate);
+  show(`<div class="space-y-4 p-6 sm:p-8"><div class="flex items-center gap-4">${av(s.name, 'size-16 text-xl')}<div><h2 class="font-head text-2xl font-semibold">${esc(s.name)}</h2><p class="text-terra">${esc(s.field)}</p></div></div>
+  <p>${esc(s.bio)}</p><h3 class="font-semibold">Webinaires animés (${ws.length})</h3><div class="space-y-2">${ws.map(w => row(esc(w.title), D(w), stat(w) + sb('Détails', 'detail', w.id))).join('')}</div>
+  <div class="text-right"><button data-a="close" class="btn out">Fermer</button></div></div>`);
+}
+
+/* ===== Authentification simulée ===== */
+const ROLE = { admin: 'Administrateur', speaker: 'Intervenant', participant: 'Participant' };
+const TABS = {
+  participant: [['Tableau de bord', 'layout-dashboard'], ['Mes inscriptions', 'ticket'], ['Historique', 'history'], ['Mes favoris', 'heart'], ['Mon profil', 'user']],
+  speaker: [['Tableau de bord', 'layout-dashboard'], ['Mes webinaires', 'video'], ['Participants', 'users'], ['Mon profil', 'user']],
+  admin: [['Dashboard', 'layout-dashboard'], ['Webinaires', 'video'], ['Catégories', 'folder'], ['Intervenants', 'mic'], ['Participants', 'users'], ['Inscriptions', 'list-checks']]
+};
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+function enter(r, uid) { db.session = { role: r, uid }; S.tab = TABS[r][0][0]; view(true); toast('Bienvenue, ' + me().name + ' (simulation)'); }
+function openLogin() {
+  openForm('Connexion', [{ n: 'email', l: 'Adresse e-mail', t: 'email' }, { n: 'password', l: 'Mot de passe', t: 'password' }, { n: 'role', l: 'Rôle simulé', t: 'select', o: Object.entries(ROLE).reverse() }], { role: 'participant' }, d => {
+    if (!EMAIL.test(d.email)) return 'Adresse e-mail invalide.';
+    if (d.password.length < 6) return 'Le mot de passe doit contenir au moins 6 caractères.';
+    enter(d.role, d.role === 'admin' ? 'admin' : d.role === 'speaker' ? 's1' : (db.parts.find(p => p.email === d.email) || db.parts[0]).id);
+  }, 'Se connecter', `<p class="text-sm text-muted">Simulation : aucun mot de passe n’est vérifié. Pas de compte ? <button type="button" data-a="signup" class="cursor-pointer font-semibold text-terra underline">Créer un compte</button></p>`);
+}
+function openSignup() {
+  openForm('Créer un compte participant', [{ n: 'name', l: 'Nom complet' }, { n: 'email', l: 'Adresse e-mail', t: 'email' }, { n: 'password', l: 'Mot de passe', t: 'password' }], {}, d => {
+    if (!EMAIL.test(d.email)) return 'Adresse e-mail invalide.';
+    if (d.password.length < 6) return 'Le mot de passe doit contenir au moins 6 caractères.';
+    if (db.parts.some(p => p.email === d.email)) return 'Cette adresse e-mail est déjà utilisée.';
+    const p = { id: 'p' + Date.now(), name: d.name, email: d.email }; db.parts.push(p); enter('participant', p.id);
+  }, 'S’inscrire', `<p class="text-sm text-muted">Simulation : aucun compte réel n’est créé. Déjà inscrit ? <button type="button" data-a="login" class="cursor-pointer font-semibold text-terra underline">Se connecter</button></p>`);
+}
+
+/* ===== Panneaux des espaces ===== */
+const editMe = () => {
+  const r = role(), f = [{ n: 'name', l: 'Nom complet' }, { n: 'email', l: 'Adresse e-mail', t: 'email' }, ...(r === 'speaker' ? [{ n: 'field', l: 'Domaine d’expertise' }, { n: 'bio', l: 'Biographie', t: 'textarea' }] : [])];
+  openForm('Modifier mon profil', f, me(), d => { if (!EMAIL.test(d.email)) return 'Adresse e-mail invalide.'; Object.assign(me(), d); toast('Profil mis à jour'); });
+};
+const profile = () => { const u = me(); return `<div class="card space-y-3 p-6"><div class="flex items-center gap-4">${av(u.name, 'size-16 text-xl')}<div><p class="font-head text-xl font-semibold">${esc(u.name)}</p><p class="text-sm text-muted">${esc(u.email)}</p></div></div>${u.bio ? `<p><strong>${esc(u.field)}</strong><br>${esc(u.bio)}</p>` : ''}<button data-a="editme" class="btn pri">Modifier mon profil</button></div>`; };
+const catForm = c => openForm(c ? 'Modifier la catégorie' : 'Ajouter une catégorie', [{ n: 'name', l: 'Nom' }], c, d => {
+  if (db.cats.some(x => x !== c && norm(x.name) === norm(d.name))) return 'Cette catégorie existe déjà.';
+  c ? c.name = d.name : db.cats.push({ id: 'c' + Date.now(), name: d.name, icon: 'tag' }); toast('Catégorie enregistrée');
+});
+const spkForm = s => openForm(s ? 'Modifier l’intervenant' : 'Ajouter un intervenant', [{ n: 'name', l: 'Nom complet' }, { n: 'field', l: 'Domaine d’expertise' }, { n: 'email', l: 'Adresse e-mail', t: 'email' }, { n: 'bio', l: 'Biographie', t: 'textarea' }], s, d => {
+  if (!EMAIL.test(d.email)) return 'Adresse e-mail invalide.';
+  s ? Object.assign(s, d) : db.spk.push({ id: 's' + Date.now(), ...d }); toast('Intervenant enregistré');
+});
+const webForm = w => openForm(w ? 'Modifier le webinaire' : 'Ajouter un webinaire', [
+  { n: 'title', l: 'Titre' }, { n: 'cat', l: 'Catégorie', t: 'select', o: db.cats.map(c => [c.id, c.name]) }, { n: 'spk', l: 'Intervenant', t: 'select', o: db.spk.map(s => [s.id, s.name]) },
+  { n: 'date', l: 'Date et heure', t: 'datetime-local' }, { n: 'dur', l: 'Durée (minutes)', t: 'number', min: 15 }, { n: 'cap', l: 'Places maximum', t: 'number', min: 1 },
+  { n: 'status', l: 'Statut', t: 'select', o: Object.keys(ST).map(x => [x, x]) }, { n: 'link', l: 'Lien de connexion', t: 'url' }, { n: 'desc', l: 'Description', t: 'textarea' }], w || { status: 'À venir', dur: 60, cap: 50, link: 'https://meet.webinarhub.example/' }, d => {
+  d.dur = +d.dur; d.cap = +d.cap;
+  if (!(d.dur >= 15)) return 'La durée minimale est de 15 minutes.';
+  if (!(d.cap >= 1)) return 'Il faut au moins une place.';
+  if (!/^https:\/\//.test(d.link)) return 'Le lien doit commencer par https://';
+  if (w && d.cap < used(w)) return `Capacité inférieure au nombre d’inscrits (${used(w)}).`;
+  w ? Object.assign(w, d) : db.webs.push({ id: 'w' + Date.now(), taken: 0, goals: ['Comprendre les notions clés', 'Mettre en pratique', 'Poser ses questions à l’expert'], prog: ['Introduction', 'Démonstration', 'Questions-réponses'], ...d });
+  toast('Webinaire enregistré');
+});
+const webTbl = () => {
+  const q = norm(S.wq), l = db.webs.filter(w => norm(w.title + ' ' + C(w.cat).name + ' ' + SP(w.spk).name).includes(q)).sort(byDate);
+  return tbl(['Webinaire', 'Catégorie', 'Intervenant', 'Date', 'Places', 'Statut', 'Actions'], l.map(w => [`<strong>${esc(w.title)}</strong>`, esc(C(w.cat).name), esc(SP(w.spk).name), D(w), `${used(w)}/${w.cap}`, stat(w), `<div class="flex gap-1">${sb('Détails', 'detail', w.id)}${sb('Modifier', 'wedit', w.id)}${sb('Supprimer', 'wdel', w.id, 'ter')}</div>`]), 'Aucun webinaire ne correspond à la recherche.');
+};
+const bars = (vals, labels) => { const mx = Math.max(...vals); return `<div class="flex h-44 items-end gap-3">${vals.map((v, i) => `<div class="flex h-full flex-1 flex-col items-center justify-end gap-1"><span class="text-xs font-semibold">${v}</span><div class="w-full rounded-t-lg bg-primary" style="height:${Math.round(v / mx * 75)}%"></div><span class="text-xs text-muted">${labels[i]}</span></div>`).join('')}</div>`; };
+const regTbl = list => tbl(['Participant', 'E-mail', 'Webinaire', 'Inscrit le'], list.map(r => [esc(P(r.p).name), esc(P(r.p).email), esc(W(r.w)?.title), r.date]), 'Aucune inscription.');
+
+const PN = {
+  'participant:Tableau de bord': () => { const u = me(), ws = myWebs().filter(live).sort(byDate), rc = (db.recent[u.id] || []).map(W).filter(Boolean);
+    return `<div class="grid gap-4 sm:grid-cols-3">${sc('ticket', 'Inscriptions actives', ws.length)}${sc('heart', 'Favoris', (db.favs[u.id] || []).length)}${sc('calendar', 'Prochain webinaire', ws[0] ? esc(ws[0].title) : 'Aucun', 1)}</div>
+    <h2 class="font-head text-xl font-semibold">Prochaines sessions</h2>${ws.map(w => wrow(w)).join('') || none('Aucune inscription à venir.', sb('Découvrir les webinaires', 'sec', 'webinaires', 'pri btn'))}
+    ${rc.length ? `<h2 class="font-head text-xl font-semibold">Récemment consultés</h2><div class="flex flex-wrap gap-2">${rc.map(w => sb(esc(w.title), 'detail', w.id)).join('')}</div>` : ''}`; },
+  'participant:Mes inscriptions': () => myWebs().filter(live).sort(byDate).map(w => wrow(w, (w.status === 'En direct' ? sb('Rejoindre', 'join', w.id, 'ter') : '') + sb('Annuler', 'unreg', w.id))).join('') || none('Vous n’avez aucune inscription en cours.', sb('Découvrir les webinaires', 'sec', 'webinaires', 'pri btn')),
+  'participant:Historique': () => myWebs().filter(w => w.status === 'Terminé').map(w => wrow(w)).join('') || none('Aucun webinaire terminé pour le moment.'),
+  'participant:Mes favoris': () => { const l = (db.favs[me().id] || []).map(W).filter(Boolean); return l.length ? `<div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">${l.map(card).join('')}</div>` : none('Aucun favori. Cliquez sur le cœur d’un webinaire pour le retrouver ici.', sb('Découvrir les webinaires', 'sec', 'webinaires', 'pri btn')); },
+  'participant:Mon profil': profile, 'speaker:Mon profil': profile,
+  'speaker:Tableau de bord': () => { const u = me(), ws = db.webs.filter(w => w.spk === u.id), up = ws.filter(live).sort(byDate);
+    return `<div class="grid gap-4 sm:grid-cols-3">${sc('video', 'Webinaires', ws.length)}${sc('users', 'Participants inscrits', ws.reduce((n, w) => n + used(w), 0))}${sc('calendar', 'Prochaines sessions', up.length)}</div><h2 class="font-head text-xl font-semibold">Sessions programmées</h2>${up.map(w => wrow(w)).join('') || none('Aucune session programmée.')}`; },
+  'speaker:Mes webinaires': () => db.webs.filter(w => w.spk === me().id).sort(byDate).map(w => wrow(w, sb('Participants', 'plist', w.id) + sb('Lien', 'link', w.id) + (w.status === 'À venir' ? sb('Démarrer', 'start', w.id, 'ter') : '') + (w.status === 'En direct' ? sb('Clôturer', 'end', w.id, 'pri') : ''))).join('') || none('Aucun webinaire assigné.'),
+  'speaker:Participants': () => regTbl(db.regs.filter(r => W(r.w)?.spk === me().id)),
+  'admin:Dashboard': () => {
+    const n = db.cats.length ? db.webs.length : 0, up = db.webs.filter(live).sort(byDate).slice(0, 4);
+    return `<div class="grid grid-cols-2 gap-4 lg:grid-cols-4">${sc('video', 'Webinaires', db.webs.length)}${sc('users', 'Participants', db.parts.length)}${sc('mic', 'Intervenants', db.spk.length)}${sc('ticket', 'Inscriptions', db.regs.length)}</div>
+    <div class="grid gap-4 lg:grid-cols-2"><div class="card p-5"><h2 class="font-head text-lg font-semibold">Évolution des inscriptions</h2><p class="mb-3 text-xs text-muted">Données de démonstration, dernier mois mis à jour en direct.</p>${bars([14, 21, 19, 34, 24 + db.regs.length], ['Août', 'Sept.', 'Oct.', 'Nov.', 'Déc.'])}</div>
+    <div class="card space-y-3 p-5"><h2 class="font-head text-lg font-semibold">Webinaires par catégorie</h2>${db.cats.map(c => { const k = db.webs.filter(w => w.cat === c.id).length; return `<div><div class="flex justify-between text-sm"><span>${esc(c.name)}</span><span class="font-semibold">${k}</span></div><div class="h-2 rounded-full bg-sand"><div class="h-2 rounded-full bg-terra" style="width:${n ? k / n * 100 : 0}%"></div></div></div>`; }).join('')}</div></div>
+    <div class="grid gap-4 lg:grid-cols-2"><div class="space-y-2"><h2 class="font-head text-lg font-semibold">Dernières inscriptions</h2>${db.regs.slice(-5).reverse().map(r => row(esc(P(r.p).name), esc(W(r.w)?.title))).join('') || none('Aucune inscription.')}</div>
+    <div class="space-y-2"><h2 class="font-head text-lg font-semibold">Prochains webinaires</h2>${up.map(w => wrow(w)).join('')}</div></div>`; },
+  'admin:Webinaires': () => `<div class="flex flex-wrap gap-3"><input id="aq" type="search" value="${esc(S.wq)}" placeholder="Rechercher un webinaire" aria-label="Rechercher un webinaire" class="field max-w-sm"><button data-a="wnew" class="btn pri"><i data-lucide="plus" class="size-4"></i>Ajouter un webinaire</button></div><div id="wt">${webTbl()}</div>`,
+  'admin:Catégories': () => `<div><button data-a="cnew" class="btn pri"><i data-lucide="plus" class="size-4"></i>Ajouter une catégorie</button></div>${tbl(['Catégorie', 'Webinaires', 'Actions'], db.cats.map(c => [`<span class="inline-flex items-center gap-2"><i data-lucide="${esc(c.icon)}" class="size-4 text-terra"></i>${esc(c.name)}</span>`, db.webs.filter(w => w.cat === c.id).length, `<div class="flex gap-1">${sb('Modifier', 'cedit', c.id)}${sb('Supprimer', 'cdel', c.id, 'ter')}</div>`]), 'Aucune catégorie.')}`,
+  'admin:Intervenants': () => `<div><button data-a="snew" class="btn pri"><i data-lucide="plus" class="size-4"></i>Ajouter un intervenant</button></div>${tbl(['Intervenant', 'Expertise', 'Webinaires', 'Actions'], db.spk.map(s => [`<span class="inline-flex items-center gap-2">${av(s.name, 'size-8 text-xs')}${esc(s.name)}</span>`, esc(s.field), db.webs.filter(w => w.spk === s.id).length, `<div class="flex gap-1">${sb('Profil', 'spkp', s.id)}${sb('Modifier', 'sedit', s.id)}${sb('Supprimer', 'sdel', s.id, 'ter')}</div>`]), 'Aucun intervenant.')}`,
+  'admin:Participants': () => tbl(['Participant', 'E-mail', 'Inscriptions', 'Compte', 'Actions'], db.parts.map(p => [esc(p.name), esc(p.email), db.regs.filter(r => r.p === p.id).length, '<span class="font-semibold text-primary">Actif</span>', sb('Profil', 'pview', p.id)]), 'Aucun participant.'),
+  'admin:Inscriptions': () => tbl(['Participant', 'Webinaire', 'Inscrit le', 'Statut', 'Actions'], db.regs.map(r => [esc(P(r.p).name), esc(W(r.w)?.title), r.date, W(r.w)?.status === 'Terminé' ? 'Terminée' : 'Confirmée', sb('Annuler', 'rdel', r.id, 'ter')]), 'Aucune inscription.')
+};
+
+/* ===== Actions ===== */
+const gone = (list, id, label, extra) => { const i = list.findIndex(x => x.id === id); ask(`Supprimer ${label} ? Cette action est simulée.`, () => { list.splice(i, 1); extra?.(); toast('Élément supprimé'); }); };
+const A = {
+  close: () => dlg.close(), ok: () => { dlg.close(); OK(); },
+  sec: id => { view(false); document.getElementById(id).scrollIntoView({ behavior: 'smooth' }); },
+  mm: () => { const m = $('#mm'); m.classList.toggle('hidden'); document.querySelector('[data-a=mm]').setAttribute('aria-expanded', !m.classList.contains('hidden')); },
+  dd: () => $('#dd').classList.toggle('hidden'),
+  demo: () => toast('Page non incluse dans cette maquette.'),
+  login: openLogin, signup: openSignup, switch: openLogin,
+  logout: () => { db.session = null; view(false); toast('Vous êtes déconnecté.'); },
+  space: () => view(true), tab: t => { S.tab = t; },
+  search: () => { A.sec('webinaires'); },
+  cat: id => { F.cat = F.cat === id ? '' : id; A.sec('webinaires'); },
+  reset: () => { F = { q: '', cat: '', from: '' }; $('#q').value = $('#fd').value = ''; },
+  detail: id => detail(W(id)), spkp: spkProfile, editme: editMe,
+  fav: id => { if (role() !== 'participant') return toast('Connectez-vous en tant que participant pour utiliser les favoris.', true); const l = db.favs[db.session.uid] ||= []; l.includes(id) ? l.splice(l.indexOf(id), 1) : l.push(id); },
+  reg: id => { const w = W(id); if (role() !== 'participant') return toast('Réservé aux participants.', true); if (left(w) <= 0) return toast('Inscription impossible : session complète.', true);
+    if (!isReg(w)) db.regs.push({ id: 'r' + Date.now(), p: db.session.uid, w: id, date: new Date().toISOString().slice(0, 10) }); toast('Inscription confirmée'); detail(w); },
+  unreg: id => { db.regs = db.regs.filter(r => !(r.p === db.session.uid && r.w === id)); toast('Inscription annulée'); if (dlg.open) detail(W(id)); },
+  join: id => W(id).status === 'En direct' ? toast('Vous avez rejoint la session (simulation).') : toast('La session n’a pas encore démarré.', true),
+  start: id => { W(id).status = 'En direct'; toast('Session démarrée'); }, end: id => { W(id).status = 'Terminé'; toast('Session clôturée'); },
+  link: id => toast('Ouverture du lien (simulation) : ' + W(id).link),
+  plist: id => show(`<div class="space-y-3 p-6"><h2 class="font-head text-2xl font-semibold">Participants inscrits</h2><p class="text-sm text-muted">${esc(W(id).title)}</p>${db.regs.filter(r => r.w === id).map(r => row(esc(P(r.p).name), esc(P(r.p).email))).join('') || none('Aucun inscrit enregistré dans la démo.')}<div class="text-right"><button data-a="close" class="btn out">Fermer</button></div></div>`),
+  pview: id => show(`<div class="space-y-3 p-6"><h2 class="font-head text-2xl font-semibold">${esc(P(id).name)}</h2><p class="text-sm text-muted">${esc(P(id).email)} · compte actif</p><h3 class="font-semibold">Historique des inscriptions</h3>${db.regs.filter(r => r.p === id).map(r => row(esc(W(r.w)?.title), r.date)).join('') || none('Aucune inscription.')}<div class="text-right"><button data-a="close" class="btn out">Fermer</button></div></div>`),
+  wnew: () => webForm(), wedit: id => webForm(W(id)), wdel: id => gone(db.webs, id, `le webinaire « ${esc(W(id).title)} »`, () => { db.regs = db.regs.filter(r => r.w !== id); }),
+  cnew: () => catForm(), cedit: id => catForm(by(db.cats, id)),
+  cdel: id => db.webs.some(w => w.cat === id) ? toast('Suppression impossible : des webinaires utilisent cette catégorie.', true) : gone(db.cats, id, 'cette catégorie'),
+  snew: () => spkForm(), sedit: id => spkForm(by(db.spk, id)),
+  sdel: id => db.webs.some(w => w.spk === id) ? toast('Suppression impossible : cet intervenant a des webinaires.', true) : gone(db.spk, id, 'cet intervenant'),
+  rdel: id => ask('Annuler cette inscription ?', () => { db.regs = db.regs.filter(r => r.id !== id); toast('Inscription annulée'); }),
+  resetdb: () => ask('Réinitialiser toutes les données de démonstration ?', () => { resetting = true; localStorage.removeItem(KEY); location.reload(); })
+};
+const NODRAW = new Set(['close', 'mm', 'dd', 'sec', 'login', 'signup', 'switch', 'demo']);
+document.addEventListener('click', e => {
+  if (e.target === dlg) return dlg.close();
+  if (!e.target.closest('#ddw')) $('#dd')?.classList.add('hidden');
+  const b = e.target.closest('[data-a]'); if (!b) return;
+  A[b.dataset.a](b.dataset.i);
+  if (!NODRAW.has(b.dataset.a)) draw();
+});
+
+/* ===== Rendu ===== */
+function view(space) {
+  if (space && !role()) return openLogin();
+  $('#pub').hidden = space; $('#space').hidden = !space; $('#mm').classList.add('hidden'); window.scrollTo(0, 0); draw();
+}
+function hdr() {
+  const nav = [['accueil', 'Accueil'], ['webinaires', 'Webinaires'], ['intervenants', 'Intervenants'], ['apropos', 'À propos']].map(([id, l]) => `<button data-a="sec" data-i="${id}" class="cursor-pointer text-left text-sm font-medium text-muted hover:text-primary">${l}</button>`).join('');
+  $('#nav').innerHTML = $('#nav-m').innerHTML = nav;
+  const u = me();
+  const auth = u ? `<div id="ddw" class="relative"><button data-a="dd" aria-haspopup="true" class="btn out gap-2">${av(u.name, 'size-6 text-[10px]')}${esc(u.name.split(' ')[0])}<i data-lucide="chevron-down" class="size-4"></i></button>
+    <div id="dd" class="absolute right-0 z-50 mt-2 hidden w-56 space-y-1 rounded-2xl border border-line/60 bg-white p-2 shadow-lg"><p class="px-3 py-1 text-xs text-muted">${ROLE[role()]}</p>
+    <button data-a="space" class="w-full cursor-pointer rounded-lg px-3 py-2 text-left text-sm hover:bg-sandl">Mon espace</button><button data-a="switch" class="w-full cursor-pointer rounded-lg px-3 py-2 text-left text-sm hover:bg-sandl">Changer de rôle</button><button data-a="logout" class="w-full cursor-pointer rounded-lg px-3 py-2 text-left text-sm text-terra hover:bg-sandl">Déconnexion</button></div></div>`
+    : `<button data-a="login" class="btn text-primary hover:bg-sandl">Connexion</button><button data-a="signup" class="btn ter">S’inscrire</button>`;
+  $('#auth').innerHTML = $('#auth-m').innerHTML = auth;
+  if (u) $('#auth-m').innerHTML = `<button data-a="space" class="btn pri">Mon espace</button><button data-a="switch" class="btn out">Changer de rôle</button><button data-a="logout" class="btn out">Déconnexion</button>`;
+}
+function pub() {
+  $('#fc').innerHTML = '<option value="">Toutes les catégories</option>' + db.cats.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join(''); $('#fc').value = F.cat;
+  $('#chips').innerHTML = db.cats.map(c => `<button data-a="cat" data-i="${c.id}" aria-pressed="${F.cat === c.id}" class="btn out aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-white"><i data-lucide="${esc(c.icon)}" class="size-4"></i>${esc(c.name)}</button>`).join('');
+  cards();
+  $('#next').innerHTML = db.webs.filter(live).sort(byDate).slice(0, 4).map(w => { const d = new Date(w.date); return `<button data-a="detail" data-i="${w.id}" class="card flex cursor-pointer items-center gap-5 p-5 text-left transition hover:-translate-y-1"><span class="grid w-20 shrink-0 place-items-center rounded-xl bg-sandl py-3 text-center"><b class="font-head text-3xl text-primary">${d.getDate()}</b><span class="text-xs text-terra">${d.toLocaleString('fr-FR', { month: 'short' })}</span></span><span class="min-w-0"><span class="block font-semibold">${esc(w.title)}</span><span class="block text-sm text-muted">${T(w)} · ${esc(C(w.cat).name)}</span><span class="block text-sm text-muted">${esc(SP(w.spk).name)}</span></span></button>`; }).join('');
+  $('#spk').innerHTML = db.spk.slice(0, 6).map(s => `<article class="card flex flex-col gap-3 p-6">${av(s.name, 'size-16 text-xl')}<h3 class="font-head text-xl font-semibold">${esc(s.name)}</h3><p class="text-sm font-semibold text-terra">${esc(s.field)}</p><p class="text-sm text-muted">${esc(s.bio)}</p><p class="mt-auto text-sm">${db.webs.filter(w => w.spk === s.id).length} webinaire(s) animé(s)</p>${sb('Voir le profil', 'spkp', s.id, 'out btn')}</article>`).join('');
+  $('#rev').innerHTML = [['Hajar M.', 'Introduction à l’IA générative', 5, 'Des explications claires et des exemples concrets. J’ai pu tester les outils pendant la session.'], ['Reda B.', 'Prototyper une application avec Figma', 4, 'Très pratique, avec un bon rythme. J’aurais aimé un peu plus de temps pour les questions.'], ['Meryem K.', 'Tableaux de bord avec Power BI', 5, 'L’intervenant répond à chaque question. Je recommande à tous les débutants.']]
+    .map(([n, w, s, t]) => `<figure class="card flex flex-col gap-3 p-6"><div class="flex items-center gap-3">${av(n)}<div><p class="font-semibold">${n}</p><p class="text-xs text-muted">${w}</p></div></div><p class="text-terra" aria-label="${s} sur 5">${'★'.repeat(s)}${'☆'.repeat(5 - s)}</p><blockquote class="text-sm text-muted">${t}</blockquote></figure>`).join('');
+}
+function cards() {
+  const l = db.webs.filter(w => (!F.cat || w.cat === F.cat) && norm(w.title + ' ' + w.desc + ' ' + C(w.cat).name + ' ' + SP(w.spk).name).includes(norm(F.q)) && (!F.from || w.date.slice(0, 10) >= F.from)).sort(byDate);
+  $('#cards').innerHTML = l.map(card).join('') || `<div class="card col-span-full p-10 text-center"><i data-lucide="search-x" class="mx-auto size-10 text-terra"></i><p class="mt-3 font-semibold">Aucun webinaire ne correspond à votre recherche.</p><p class="mb-4 text-sm text-muted">Modifiez vos critères ou affichez tous les webinaires.</p>${sb('Réinitialiser les filtres', 'reset', '', 'pri btn')}</div>`;
+  icons();
+}
+function spaceR() {
+  const r = role(), u = me();
+  $('#side').innerHTML = `<div class="hidden items-center gap-3 p-2 lg:flex">${av(u.name)}<div class="min-w-0"><p class="truncate text-sm font-semibold">${esc(u.name)}</p><p class="text-xs text-terra">${ROLE[r]}</p></div></div>`
+    + TABS[r].map(([t, i]) => `<button data-a="tab" data-i="${t}" aria-current="${t === S.tab}" class="btn out shrink-0 justify-start aria-[current=true]:border-primary aria-[current=true]:bg-primary aria-[current=true]:text-white lg:w-full"><i data-lucide="${i}" class="size-4"></i>${t}</button>`).join('')
+    + `<button data-a="logout" class="btn out shrink-0 justify-start text-terra lg:w-full"><i data-lucide="log-out" class="size-4"></i>Déconnexion</button>`;
+  $('#stitle').textContent = S.tab; $('#panel').innerHTML = (PN[r + ':' + S.tab] || (() => ''))();
+}
+function draw() { save(); hdr(); pub(); if (!$('#space').hidden) role() ? spaceR() : view(false); icons(); }
+
+/* Filtres de la recherche : mise à jour instantanée */
+const readF = () => { F.q = $('#q').value; F.cat = $('#fc').value; F.from = $('#fd').value; };
+$('#sf').addEventListener('submit', e => e.preventDefault());
+['#q', '#fc', '#fd'].forEach(s => $(s).addEventListener('input', () => { readF(); $('#chips').querySelectorAll('[data-i]').forEach(b => b.setAttribute('aria-pressed', b.dataset.i === F.cat)); cards(); }));
+document.addEventListener('input', e => { if (e.target.id === 'aq') { S.wq = e.target.value; $('#wt').innerHTML = webTbl(); icons(); } });
+draw();
+</script>
+</body>
+</html>

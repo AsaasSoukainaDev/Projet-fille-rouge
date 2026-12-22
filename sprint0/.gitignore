@@ -1,0 +1,28 @@
+# System files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Dependencies
+/vendor/
+/node_modules/
+
+# Laravel application in src/
+/src/vendor/
+/src/node_modules/
+/src/.env
+/src/.env.*
+!/src/.env.example
+/src/.phpunit.cache/
+/src/.phpunit.result.cache
+/src/public/build/
+/src/public/hot
+/src/storage/logs/*.log
+/src/bootstrap/cache/*.php
+
+# Editor and temporary files
+.idea/
+*.swp
+*.swo
+*.tmp
+*.log
